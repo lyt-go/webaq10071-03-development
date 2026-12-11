@@ -61,6 +61,26 @@ npm run build
 | 阈值监控 | `threshold` | 阈值监控 | 指标名称、预设阈值、达标判定 |
 | 导出报告 | `export` | 导出报告 | 报告格式、覆盖日期、生成时刻 |
 
+## 布局偏移复盘
+
+`frontend/src/views/ShiftReviewView.vue`（路由 `/shift-review`）是发布复核用的布局偏移复盘视图：
+
+- `frontend/evidence.html` 是被复核的生产页面，含 1 张同源慢图 `/slow-image.svg`
+  （dev/preview 中间件延迟约 2 秒返回）。图片没有预留尺寸，出现时下方表格向下跳；
+  `frontend/evidence.js` 用 `PerformanceObserver` 把每次布局偏移记到本次实际浏览器导航名下，
+  立即落盘，另开窗口后旧页迟到的偏移仍能从原导航查到。
+- 复盘视图按实际浏览器导航查看偏移，可核对偏移发生时刻和受影响的区域；展示图片证据时
+  按 1200×300 预留位置，视图自身新增的布局偏移累计不超过 0.02 分。
+- 复核人按版本申领复核：证据带原版出处（导航的生效版本），与申领版本一致的才可直接采用，
+  否则需另行办理原版复核；已签出的意见按签出时的内容定格回看。
+- 已采用的非近期输入偏移累计超过 0.1 分即不达标；待核的事件不能被当作已达标。
+- 阈值监控页（`/threshold`）挂发布复核面板，与复盘视图共享选中的原版观察，可把判定
+  留成阈值检查报告（附注含导航与复核编号、实际时序），两个页面据此关联同一次发布。
+
+复盘数据单独存在 `load-timeline:shift-navigations` / `load-timeline:shift-events` /
+`load-timeline:shift-reviews` / `load-timeline:shift-selected-navigation`，
+在复盘视图点「重置复盘数据」可回到示例。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走

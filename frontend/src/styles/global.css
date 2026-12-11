@@ -5,6 +5,8 @@
   --border: #d8dee6;
   --muted: #64748b;
 }
+/* 滚动条占位保持稳定，避免滚动条出现/消失本身造成布局偏移 */
+html { scrollbar-gutter: stable; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .app-shell { display: flex; min-height: 100vh; }

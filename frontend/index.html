@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 关键样式内联：避免全局 CSS 到达前 body 默认外边距造成首帧后的布局偏移 -->
+    <style>body { margin: 0; }</style>
     <title>加载时序图</title>
   </head>
   <body><nav><a href="/desk.html">查阅路线图册</a></nav>

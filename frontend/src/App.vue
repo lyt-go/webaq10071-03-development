@@ -74,6 +74,7 @@ const navItems = [
   { label: "加载优先级", path: "/priority" },
   { label: "阻塞清单", path: "/block" },
   { label: "渲染阶段", path: "/render" },
+  { label: "布局偏移复盘", path: "/shift-review" },
   { label: "内存回收", path: "/gc" },
   { label: "事件处理", path: "/event" },
   { label: "聚合分析", path: "/summary" },

@@ -42,6 +42,9 @@
       <p style="margin: 0; font-size: 13px;">{{ domainStatsText }}</p>
     </div>
 
+    <!-- 阈值监控页挂发布复核面板：用带原版出处的偏移证据确认是否达标 -->
+    <ReleaseReviewPanel v-if="meta.key === 'threshold'" @changed="reload" />
+
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
         <span>{{ field }}</span>
@@ -122,6 +125,7 @@ import {
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
 import { domainFor } from '@/domain'
+import ReleaseReviewPanel from '@/components/ReleaseReviewPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

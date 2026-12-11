@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>生产页面 · 布局偏移证据</title>
+    <style>
+      body { margin: 0; background: #f6f8fb; color: #1f2937; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      nav { padding: 10px 24px; background: #173c32; }
+      nav a { color: #d5e4db; margin-right: 16px; font-size: 13px; }
+      main { padding: 16px 24px; max-width: 1200px; margin: 0 auto; }
+      h1 { font-size: 20px; margin: 8px 0; }
+      .desc { color: #64748b; font-size: 13px; }
+      /* 故意不给慢图预留尺寸：图片返回时下方表格向下跳，产生布局偏移证据 */
+      #evidence-img { display: block; max-width: 100%; }
+      .data-table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 12px; }
+      .data-table th, .data-table td { border: 1px solid #d8dee6; padding: 8px 10px; font-size: 13px; text-align: left; }
+      #shift-log { margin-top: 16px; font-size: 12px; color: #64748b; }
+      #shift-log li { margin: 2px 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">返回工作台</a>
+      <a href="/shift-review">查看布局偏移复盘</a>
+    </nav>
+    <main>
+      <h1>生产页面（发布复核对象）</h1>
+      <p class="desc">
+        本页含 1 张同源慢图 /slow-image.svg。图片返回前下方表格先渲染，图片出现时表格向下跳，
+        这次布局偏移会按本次实际浏览器导航登记，供布局偏移复盘与发布复核核对。
+      </p>
+      <img id="evidence-img" src="/slow-image.svg" alt="同源慢图证据" />
+      <table class="data-table">
+        <thead>
+          <tr><th>资源</th><th>耗时</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>/assets/main.js</td><td>320ms</td><td>主脚本</td></tr>
+          <tr><td>/assets/styles.css</td><td>180ms</td><td>样式表</td></tr>
+          <tr><td>/slow-image.svg</td><td>约 2000ms</td><td>同源慢图，出现时把本表向下推</td></tr>
+          <tr><td>/api/summary</td><td>240ms</td><td>聚合接口</td></tr>
+        </tbody>
+      </table>
+      <ul id="shift-log" aria-live="polite"></ul>
+    </main>
+    <script type="module" src="./evidence.js"></script>
+  </body>
+</html>
